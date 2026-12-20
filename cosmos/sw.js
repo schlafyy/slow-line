@@ -1,6 +1,6 @@
 // Cosmos Academy offline cache. Bump VERSION when files change.
-const VERSION='cosmos-v2';
-const SHELL=['./','index.html','app.js','data.js','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+const VERSION='cosmos-v3';
+const SHELL=['./','index.html','app.js','data.js','qbank.js','astro.js','lib/astronomy.min.js','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

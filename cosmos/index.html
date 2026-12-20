@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cosmos Academy</title>
-<meta name="claude:search" content="A learning app for space and astronomy with four levels that unlock in turn, from beginner Solar System basics through spectroscopy, exoplanets and orbits to relativity, cosmology, gravitational waves, dark matter and astrobiology. Learners read short lessons, take multiple-choice quizzes with explanations, review flashcards, earn XP and ranks, and tap planets in an animated orbit diagram. Dark starfield look, like a planetarium study app.">
+<meta name="claude:search" content="A learning app for space and astronomy with four levels that unlock in turn plus an always-open astrophotography track. Learners read lessons with interactive simulations (Kepler orbits, transit light curves, the H-R diagram, parallax, Solar System scale), take randomised quizzes, review spaced-repetition flashcards, and check a Tonight&#39;s sky planner with Moon phase, darkness times, visible planets and a sky map. Dark starfield look with a red night mode, like a planetarium study app.">
 <meta name="theme-color" content="#070b1a">
 <meta name="description" content="Learn space and astronomy, from planets to cosmology.">
 <link rel="manifest" href="manifest.json">
@@ -54,7 +54,7 @@ header{background:radial-gradient(ellipse at 50% 40%,#1a2160 0%,var(--bg) 70%);p
   <div class="wrap">
     <div class="top">
       <h1>Cosmos <span>Academy</span></h1>
-      <div class="stats"><div class="chip">XP <b id="xp">0</b></div><div class="chip"><b id="rank">Stargazer</b></div></div>
+      <div class="stats"><div class="chip">XP <b id="xp">0</b></div><div class="chip"><b id="rank">Stargazer</b></div><button class="chip nbtn" id="nightBtn" aria-pressed="false">Red night mode</button></div>
     </div>
     <div class="hero">
       <svg id="sys" viewBox="0 0 400 400" role="img" aria-label="Animated Solar System, tap a planet"></svg>
@@ -112,15 +112,56 @@ main{padding:20px 0 calc(60px + env(safe-area-inset-bottom))}
 .seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--sun)}
 .tog{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--dim)}
 .tog input{width:22px;height:22px;accent-color:var(--sun)}
+.nbtn{cursor:pointer;min-height:36px}
+.nbtn[aria-pressed=true]{border-color:#ff3b3b;color:#ff6b6b}
+html.night body{filter:brightness(.75)}
+html.night::after{content:"";position:fixed;inset:0;background:#ff0000;mix-blend-mode:multiply;pointer-events:none;z-index:999}
+.simtag{font-size:11px;font-weight:600;color:#070b1a;background:var(--ok);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.sim{margin-top:12px;background:#0b1130;border:1px solid var(--line);border-radius:14px;padding:12px}
+.simh{font-weight:700;font-family:Sora,sans-serif;margin-bottom:8px;color:var(--ok)}
+.simsvg{width:100%;display:block;background:#070b1a;border-radius:10px}
+.sim label{display:block;margin-top:10px;font-size:14px;color:var(--dim)}
+.sim label b{color:var(--ink)}
+.sim input[type=range],.tl input{width:100%;height:32px;accent-color:var(--sun)}
+.simr{font-size:14px;color:#cfd5f5;margin:8px 0 0}
+.srow{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 10px;align-items:center;margin:6px 0;font-size:14px}
+.srow small{grid-column:2;color:var(--dim);font-size:12px}
+.sbar{height:10px;background:#070b1a;border-radius:99px;overflow:hidden}.sbar i{display:block;height:100%;border-radius:99px}
+.sizes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:8px 0}
+.sizes div{display:flex;flex-direction:column;align-items:center;gap:4px}.sizes span{display:block;border-radius:50%}.sizes small{font-size:11px;color:var(--dim)}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stats3 div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+.stats3 b{display:block;font-size:20px;font-family:Sora,sans-serif}.stats3 small{color:var(--dim);font-size:12px}
+.grow{flex:1}
+.dim{color:var(--dim)}
+select,input[type=date]{min-height:48px;font:16px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.verdict{margin-top:12px;border-color:var(--sun)}.verdict h3{color:var(--sun);font-size:20px}.verdict p{margin:6px 0 0;color:#cfd5f5}
+.skygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.skygrid h3{font-size:18px}
+.moonrow{display:flex;gap:12px;align-items:center;margin-bottom:8px}.moonrow p{margin:2px 0 0}
+.kv{display:grid;grid-template-columns:auto auto;gap:6px 12px;font-size:15px;margin-top:8px}.kv span{color:var(--dim)}.kv b{text-align:right}
+.plist{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.prow small{display:block;color:var(--dim);font-size:12px}.pr{text-align:right}
+.pdot{width:14px;height:14px;border-radius:50%}
+.dome{max-width:460px;margin:0 auto}.dome svg{width:100%;display:block}
+.tl{display:block;max-width:460px;margin:8px auto 0;color:var(--dim)}.tl b{color:var(--ink)}
+textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;background:#0b1130;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;resize:vertical}
+textarea#paste{font-size:16px}
+nav button{padding:0 4px}
 </style>
 <nav><div class="wrap" role="tablist">
   <button role="tab" id="t-learn" aria-selected="true">Learn</button>
-  <button role="tab" id="t-cards" aria-selected="false">Flashcards</button>
+  <button role="tab" id="t-sky" aria-selected="false">Sky</button>
+  <button role="tab" id="t-cards" aria-selected="false">Cards</button>
   <button role="tab" id="t-prog" aria-selected="false">Progress</button>
 </div></nav>
 <main><div class="wrap" id="view"><p style="color:var(--dim)">Loading lessons…</p></div></main>
 
+<script src="lib/astronomy.min.js"></script>
 <script src="data.js"></script>
+<script src="qbank.js"></script>
+<script src="astro.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
