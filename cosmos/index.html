@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cosmos Academy</title>
+<meta name="claude:search" content="A learning app for space and astronomy with four levels that unlock in turn, from beginner Solar System basics through spectroscopy, exoplanets and orbits to relativity, cosmology, gravitational waves, dark matter and astrobiology. Learners read short lessons, take multiple-choice quizzes with explanations, review flashcards, earn XP and ranks, and tap planets in an animated orbit diagram. Dark starfield look, like a planetarium study app.">
+<meta name="theme-color" content="#070b1a">
+<meta name="description" content="Learn space and astronomy, from planets to cosmology.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cosmos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b1a;--panel:#10173a;--line:#243063;--ink:#e9edff;--dim:#a4acd6;--sun:#ffb347;--ok:#5fe0a6;--bad:#ff6b7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:radial-gradient(ellipse at 50% 40%,#1a2160 0%,var(--bg) 70%);padding:calc(20px + env(safe-area-inset-top)) 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(28px,7vw,44px)}
+.top h1 span{color:var(--sun)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--dim)}
+.chip b{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:8px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+#sys{width:100%;max-height:52vh;display:block}
+#sys .pl{cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+#fact h2{font-size:26px;margin-bottom:4px}
+#fact p{color:var(--dim);margin:4px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid2 div{background:#0b1130;border-radius:10px;padding:8px 10px}
+.grid2 small{display:block;color:var(--dim);font-size:13px}
+.grid2 b{font-size:17px}
+.hint{font-size:13px;color:var(--dim);margin-top:8px}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>Cosmos <span>Academy</span></h1>
+      <div class="stats"><div class="chip">XP <b id="xp">0</b></div><div class="chip"><b id="rank">Stargazer</b></div></div>
+    </div>
+    <div class="hero">
+      <svg id="sys" viewBox="0 0 400 400" role="img" aria-label="Animated Solar System, tap a planet"></svg>
+      <div class="card" id="fact" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(7,11,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+nav .wrap{display:flex;gap:6px;padding-block:8px}
+nav button{flex:1;min-height:44px;border-radius:12px;border:1px solid transparent;background:none;font-weight:600;color:var(--dim)}
+nav button[aria-selected=true]{background:var(--panel);border-color:var(--line);color:var(--ink)}
+main{padding:20px 0 calc(60px + env(safe-area-inset-bottom))}
+.lvh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 4px}
+.lvh:first-of-type{margin-top:8px}
+.lvh h2{font-size:24px}
+.lvh span{font-size:14px;color:var(--dim)}
+.lvp{color:var(--dim);margin:0 0 12px;font-size:15px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.mod{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:44px}
+.mod[disabled]{opacity:.45;cursor:not-allowed}
+.mod h3{font-size:19px}
+.mod p{margin:0;color:var(--dim);font-size:15px}
+.bar{height:8px;background:#0b1130;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.meta{font-size:13px;color:var(--dim);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dot{width:36px;height:36px;border-radius:50%}
+.lock{font-size:13px;color:var(--sun)}
+.back{background:none;border:0;color:var(--sun);font-weight:600;min-height:44px;padding:0}
+.lesson{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--panel);overflow:hidden}
+.lesson summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+.lesson summary::-webkit-details-marker{display:none}
+.lesson .body{padding:0 16px 16px;color:#cfd5f5}
+.lesson .body p{margin:0 0 10px}
+.tick{font-size:13px;color:var(--dim);white-space:nowrap}
+.tick.on{color:var(--ok)}
+.btn{min-height:48px;border-radius:12px;border:0;background:var(--sun);color:#1a1200;font-weight:700;padding:0 20px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.q h2{font-size:clamp(20px,4.5vw,26px);margin:10px 0 16px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:52px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.opt.ok{border-color:var(--ok);background:#0f3a2c}
+.opt.bad{border-color:var(--bad);background:#3d1520}
+.expl{margin-top:14px;padding:12px 14px;border-left:3px solid var(--sun);background:#0b1130;border-radius:0 10px 10px 0;color:#cfd5f5}
+.big{font-family:Sora,sans-serif;font-size:56px;color:var(--sun);line-height:1}
+.ranks{display:grid;gap:8px;margin-top:12px}
+.rk{display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.rk.on{border-color:var(--sun)}
+.flash{min-height:200px;display:grid;place-items:center;text-align:center;font-size:20px;font-family:Sora,sans-serif;padding:24px;cursor:pointer;border-radius:18px;background:linear-gradient(135deg,#1a2160,#10173a);border:1px solid var(--line);width:100%}
+.flash small{display:block;font-family:Inter;font-size:13px;color:var(--dim);margin-top:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.seg button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--sun)}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--dim)}
+.tog input{width:22px;height:22px;accent-color:var(--sun)}
+</style>
+<nav><div class="wrap" role="tablist">
+  <button role="tab" id="t-learn" aria-selected="true">Learn</button>
+  <button role="tab" id="t-cards" aria-selected="false">Flashcards</button>
+  <button role="tab" id="t-prog" aria-selected="false">Progress</button>
+</div></nav>
+<main><div class="wrap" id="view"><p style="color:var(--dim)">Loading lessons…</p></div></main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
